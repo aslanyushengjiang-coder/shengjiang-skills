@@ -8,7 +8,6 @@
 | --- | --- |
 | `AGENT.md` | 跨 Agent 主入口 |
 | `AGENTS.md` | Codex 项目入口，与主入口保持一致 |
-| `CLAUDE.md` | Claude Code 薄入口 |
 | `system/SOUL.md` | AI 协作风格 |
 | `system/USER.md` | 用户、业务与目标 |
 | `system/PROCEDURES.md` | 遇到 X 就做 Y 的固定规则 |

@@ -73,6 +73,26 @@ class ShengjiangKnowledgeTests(unittest.TestCase):
                 (root / "AGENT.md").read_bytes(),
                 (root / "AGENTS.md").read_bytes(),
             )
+            self.assertFalse((root / "CLAUDE.md").exists())
+
+    def test_claude_code_entry_is_opt_in(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "knowledge-base"
+            result = run(
+                str(INIT_SCRIPT),
+                "--root",
+                str(root),
+                "--name",
+                "测试知识库",
+                "--with-claude-code",
+                "--apply",
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("@AGENT.md", (root / "CLAUDE.md").read_text(encoding="utf-8"))
+            audit_result = run(str(AUDIT_SCRIPT), "--root", str(root), "--format", "json")
+            payload = json.loads(audit_result.stdout)
+            self.assertEqual(payload["summary"]["P0"], 0)
+            self.assertEqual(payload["summary"]["P1"], 0)
 
     def test_fresh_template_has_no_p0_or_p1(self) -> None:
         with tempfile.TemporaryDirectory() as temp:

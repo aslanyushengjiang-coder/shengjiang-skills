@@ -19,6 +19,11 @@ def parse_args() -> argparse.Namespace:
         help="Template profile: general, creator/self-media, or enterprise three libraries.",
     )
     parser.add_argument(
+        "--with-claude-code",
+        action="store_true",
+        help="Also create CLAUDE.md for users who run Claude Code. WorkBuddy and Codex do not need it.",
+    )
+    parser.add_argument(
         "--apply",
         action="store_true",
         help="Create missing files. Without this flag the command is read-only.",
@@ -85,6 +90,11 @@ def main() -> int:
                 if path.is_file()
             }
         )
+
+    if args.with_claude_code:
+        # CLAUDE.md 只给用 Claude Code 的用户；WorkBuddy、Codex 读 AGENT.md / AGENTS.md。
+        claude_source = assets_root / "optional" / "claude-code" / "CLAUDE.md"
+        sources[Path("CLAUDE.md")] = claude_source
 
     plan: list[tuple[str, Path, Path]] = []
     for relative, source in sorted(sources.items()):

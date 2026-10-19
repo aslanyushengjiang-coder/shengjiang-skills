@@ -65,7 +65,7 @@ python3 scripts/init_knowledge_base.py --root "<知识库绝对路径>" --name "
 
 | 层 | 关键文件 / 机制 | 解决什么问题 |
 | --- | --- | --- |
-| 入口层 | `AGENT.md`、`AGENTS.md`、`CLAUDE.md` | 规定 Agent 启动时先读什么、什么时候查库 |
+| 入口层 | `AGENT.md`、`AGENTS.md`（用 Claude Code 时另加 `CLAUDE.md`） | 规定 Agent 启动时先读什么、什么时候查库 |
 | 上下文层 | `USER.md`、`SOUL.md`、`PROCEDURES.md`、`_本周.md` | 让 AI 知道用户是谁、怎么协作、现在做什么、遇事怎么做 |
 | 导航与事实层 | `INDEX.md`、原始资料、业务区、项目档案 | 让 AI 找得到依据，同时保持回答可追溯 |
 | 反馈层 | `log.md`、`MEMORY_LOG.md`、`state/`、巡检脚本 | 让变化可解释、纠正能沉淀、系统能持续自检 |
@@ -161,7 +161,6 @@ python3 scripts/init_knowledge_base.py --root "<知识库绝对路径>" --name "
 知识库根目录/
 ├── AGENT.md
 ├── AGENTS.md
-├── CLAUDE.md
 ├── INDEX.md
 ├── _本周.md
 ├── 00.收件箱/

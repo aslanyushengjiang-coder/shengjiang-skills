@@ -7,7 +7,6 @@
 | 路径 | 作用 |
 | --- | --- |
 | `AGENT.md / AGENTS.md` | Agent 启动入口与强制读取顺序 |
-| `CLAUDE.md` | Claude Code 薄入口 |
 | `system/USER.md` | 用户、账号、业务与目标 |
 | `system/SOUL.md` | AI 协作与表达风格 |
 | `system/PROCEDURES.md` | 固定执行规则 |

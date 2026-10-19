@@ -133,7 +133,6 @@ description: >
 知识库根目录/
 ├── AGENT.md
 ├── AGENTS.md
-├── CLAUDE.md
 ├── INDEX.md
 ├── _本周.md
 ├── 00.收件箱/
@@ -159,6 +158,8 @@ python3 scripts/init_knowledge_base.py --root "<绝对路径>" --name "<知识�
 ```
 
 用户确认后再加 `--apply`。初始化脚本不会覆盖已有文件。
+
+默认不生成 `CLAUDE.md`：WorkBuddy、Codex 读取 `AGENT.md / AGENTS.md` 即可。只有用户明确在用 Claude Code 时，才加 `--with-claude-code` 生成这个薄入口。
 
 如果用户明确要做自媒体、个人 IP 或内容生产，改用自媒体模板：
 
@@ -215,7 +216,8 @@ python3 scripts/init_knowledge_base.py \
 ### 3. 建立入口调用链
 
 - `AGENT.md / AGENTS.md` 保持镜像一致，写启动顺序和全局红线。
-- `CLAUDE.md` 做薄入口，导入 `AGENT.md` 或提供等价启动规则。
+- 只有用户在用 Claude Code 时才建 `CLAUDE.md`，作为薄入口导入 `AGENT.md`；WorkBuddy、Codex 用户不建。
+- 已有知识库里如果有本 Skill 生成的 `CLAUDE.md`（内容只是导入 `AGENT.md`），而用户不用 Claude Code，修复时建议移到回收区，用户确认后再动。
 - 入口只负责“先读什么、什么时候查库”，不复制整份知识库内容。
 - 修改任一入口后，检查镜像、引用路径和启动文件是否真实存在。
 

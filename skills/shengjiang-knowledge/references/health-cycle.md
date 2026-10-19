@@ -8,7 +8,7 @@
 
 确认入口链路真实存在并按顺序加载：
 
-1. `AGENT.md / AGENTS.md` 或 `CLAUDE.md`
+1. `AGENT.md / AGENTS.md`（用 Claude Code 时还有 `CLAUDE.md`）
 2. `system/SOUL.md`
 3. `system/USER.md`
 4. `system/PROCEDURES.md`

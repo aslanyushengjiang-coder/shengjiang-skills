@@ -39,10 +39,10 @@ P2 不是“低优先级问题”，而是明确告诉用户哪些地方不要�
 
 ### 入口链路
 
-1. 检查 `AGENT.md`、`AGENTS.md`、`CLAUDE.md` 是否存在。
+1. 检查 `AGENT.md`、`AGENTS.md` 是否存在；`CLAUDE.md` 只在用户使用 Claude Code 时需要，没有不算问题。
 2. 比较 `AGENT.md / AGENTS.md` 内容是否一致。
 3. 读取启动序列，确认被引用文件真实存在。
-4. 检查 `CLAUDE.md` 是否导入主入口或包含等价规则。
+4. 存在 `CLAUDE.md` 时，检查它是否导入主入口或包含等价规则；用户不用 Claude Code 时，建议确认后移到回收区。
 
 ### 导航与断链
 

@@ -55,7 +55,6 @@ REQUIRED_P0 = {
 
 RECOMMENDED_P1 = {
     "AGENT.md": "缺少跨 Agent 的镜像入口。",
-    "CLAUDE.md": "缺少 Claude Code 入口。",
     "_本周.md": "缺少当前工作文件。",
     "system/HEALTH.md": "缺少知识库健康检查频率和状态处理规则。",
     "system/log.md": "缺少知识库变更日志。",
