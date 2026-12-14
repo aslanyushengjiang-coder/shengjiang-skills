@@ -1,0 +1,4 @@
+interface:
+  display_name: "生姜千川掉量诊断"
+  short_description: "对比两期千川报表，找出掉单集中的素材，给出核查动作和复盘方案"
+  default_prompt: "用 $shengjiang-qianchuan 对比这两期脱敏千川报表，告诉我少了多少单、哪条素材少得最多、先查哪一项，最后给一条可复盘的测试建议。"

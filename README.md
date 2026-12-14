@@ -15,6 +15,25 @@
 | [`shengjiang-knowledge`](skills/shengjiang-knowledge/) | 搭建企业三库（产品 / 客户 / 技能），也支持通用、自媒体知识库 | enterprise 三库模式已加入 |
 | [`shengjiang-research`](skills/shengjiang-research/) | 用用户自己的付费 TikHub API 调研全平台账号、作品、评论、字幕和公开数据，执行前先算请求与费用 | [v0.8.0](https://github.com/aslanyushengjiang-coder/shengjiang-research/releases/tag/v0.8.0) |
 | [`shengjiang-viral-breakdown`](skills/shengjiang-viral-breakdown/) | 拆解指定短视频、复盘自己的作品，交付观看价值、逐段分析、评论、分镜和逐字稿 | v1.0.0 |
+| [`shengjiang-qianchuan`](skills/shengjiang-qianchuan/) | 对比两期巨量千川报表，找出掉单集中的素材，给出优先核查动作与测试方案 | v1.0.0 |
+
+## shengjiang-qianchuan
+
+[生姜千川掉量诊断](skills/shengjiang-qianchuan/) · [下载独立 Skill ZIP](https://github.com/aslanyushengjiang-coder/shengjiang-skills/releases/download/shengjiang-qianchuan-v1.0.0/shengjiang-qianchuan.zip) · [模拟报表](skills/shengjiang-qianchuan/assets/demo.csv) · [报表空表](skills/shengjiang-qianchuan/assets/report-template.csv) · [复盘空表](skills/shengjiang-qianchuan/assets/review-template.csv)
+
+投放少了几单，先查流量、商品页，还是某条素材？给它两期脱敏报表，先核对时段和归因，再拆消耗、点击、支付和退款。只分析你提供的资料，无需广告账户授权或额外付费接口，不改计划和预算。
+
+```bash
+npx -y skills@latest add aslanyushengjiang-coder/shengjiang-skills --skill shengjiang-qianchuan -y
+```
+
+安装后可以直接说：
+
+> 用 $shengjiang-qianchuan 读自带的 assets/demo.csv，告诉我少了几单，差额集中在哪条素材，先查什么。最后列一项只改一个变量的测试。
+
+模拟表里，两期各花 300 元，都有 300 次点击。支付从 14 单变成 8 单，A 少 6 单，B 持平。合格的诊断还应指出，单凭这张表无法确认素材本身就是原因。
+
+排查思路参考 HandsoMeng 的 [ljh-qianchuan](https://clawhub.ai/handsomeng/ljh-qianchuan)（MIT-0）。本版按 MIT 发布。
 
 ## shengjiang-viral-breakdown
 
